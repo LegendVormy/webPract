@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamVibe - Movies & Shows</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Кастомные стили -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================
+       ВИДЖЕТ 1: NAVBAR (Адаптивная навигация)
+       ============================================ -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="image/Logo.png" alt="StreamVibe" height="40">
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          
+          <!-- ВИДЖЕТ 2: DROPDOWN -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Movies & Shows
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="#movies">Movies</a></li>
+              <li><a class="dropdown-item" href="#shows">TV Shows</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#trending">Trending</a></li>
+              <li><a class="dropdown-item" href="#new">New Releases</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item">
+            <a class="nav-link" href="#support">Support</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#trial">Subscriptions</a>
+          </li>
+        </ul>
+        
+        <div class="d-flex align-items-center gap-3">
+          <!-- ВИДЖЕТ 3: TOOLTIP -->
+          <button class="btn btn-link text-white icon-btn" id="searchBtn" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Search" data-bs-toggle="modal" data-bs-target="#searchModal">
+            <img src="image/search.png" class="icon-img" alt="Search">
+          </button>
+          <button class="btn btn-link text-white icon-btn position-relative" id="notifBtn" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Notifications">
+            <img src="image/bell.png" class="icon-img" alt="Notifications">
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              3
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       ВИДЖЕТ 4: CAROUSEL (Главный слайдер)
+       ============================================ -->
+  <section class="hero-section pt-5">
+    <div class="container">
+      <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+        </div>
+        
+        <div class="carousel-inner rounded-4">
+          <!-- Slide 1 -->
+          <div class="carousel-item active">
+            <div class="hero-banner position-relative">
+              <img src="image/мстители.jpg" class="d-block w-100" alt="Avengers Endgame">
+              <div class="hero-overlay"></div>
+              <div class="carousel-caption-custom">
+                <h1 class="hero-title">Avengers : Endgame</h1>
+                <p class="hero-description">With the help of remaining allies, the Avengers must assemble once more in order to undo Thanos's actions and undo the chaos to the universe, no matter what consequences may be in store, and no matter who they face... Avenge the fallen.</p>
+                <div class="hero-controls">
+                  <button class="btn-play">
+                    <img src="image/play.png" width="16" height="16" alt=""> Play Now
+                  </button>
+                  <button class="btn-action icon-btn"><img src="image/plus.png" class="icon-img" alt=""></button>
+                  <button class="btn-action icon-btn"><img src="image/like.png" class="icon-img" alt=""></button>
+                  <button class="btn-action icon-btn"><img src="image/volume.png" class="icon-img" alt=""></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Slide 2 -->
+          <div class="carousel-item">
+            <div class="hero-banner position-relative">
+              <img src="image/бэтмен.jpg" class="d-block w-100" alt="Movie 2">
+              <div class="hero-overlay"></div>
+              <div class="carousel-caption-custom">
+                <h1 class="hero-title">Batman</h1>
+                <p class="hero-description">An epic adventure awaits you in this thrilling story...</p>
+                <div class="hero-controls">
+                  <button class="btn-play">
+                    <img src="image/play.png" width="16" height="16" alt=""> Play Now
+                  </button>
+                  <button class="btn-action icon-btn"><img src="image/plus.png" class="icon-img" alt=""></button>
+                  <button class="btn-action icon-btn"><img src="image/like.png" class="icon-img" alt=""></button>
+                  <button class="btn-action icon-btn"><img src="image/volume.png" class="icon-img" alt=""></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Slide 3 -->
+          <div class="carousel-item">
+            <div class="hero-banner position-relative">
+              <img src="image/железо.jpg" class="d-block w-100" alt="Movie 3">
+              <div class="hero-overlay"></div>
+              <div class="carousel-caption-custom">
+                <h1 class="hero-title">Iron-Man</h1>
+                <p class="hero-description">Don't miss this incredible cinematic experience...</p>
+                <div class="hero-controls">
+                  <button class="btn-play">
+                    <img src="image/play.png" width="16" height="16" alt=""> Play Now
+                  </button>
+                  <button class="btn-action icon-btn"><img src="image/plus.png" class="icon-img" alt=""></button>
+                  <button class="btn-action icon-btn"><img src="image/like.png" class="icon-img" alt=""></button>
+                  <button class="btn-action icon-btn"><img src="image/volume.png" class="icon-img" alt=""></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ОСНОВНОЙ КОНТЕНТ
+       ============================================ -->
+  <main class="movies-content py-5">
+    <div class="container">
+      
+      <!-- ==========================================
+           MOVIES SECTION
+           ========================================== -->
+      <section id="movies" class="mb-5">
+        
+        <!-- ВИДЖЕТ 5: TABS (Переключение Movies/Shows) -->
+        <ul class="nav nav-tabs mb-4" id="contentTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="movies-tab" data-bs-toggle="tab" data-bs-target="#movies-content" type="button" role="tab">
+              <i class="bi bi-film me-2"></i>Movies
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="shows-tab" data-bs-toggle="tab" data-bs-target="#shows-content" type="button" role="tab">
+              <i class="bi bi-tv me-2"></i>TV Shows
+            </button>
+          </li>
+        </ul>
+        
+        <div class="tab-content" id="contentTabsContent">
+          
+          <!-- Movies Tab Content -->
+          <div class="tab-pane fade show active" id="movies-content" role="tabpanel">
+            
+            <!-- Our Genres -->
+            <div class="section-block mb-5">
+              <div class="section-header d-flex justify-content-between align-items-end mb-4">
+                <div class="title-wrapper">
+                  <span class="badge-movies">Movies</span>
+                  <h2 class="section-title">Our Genres</h2>
+                </div>
+                <!-- ВИДЖЕТ 6: OFFCANVAS (Фильтры) -->
+                <button class="btn btn-outline-light" data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas">
+                  <i class="bi bi-funnel me-2"></i>Filters
+                </button>
+              </div>
+              
+              <div class="genres-grid row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3">
+                <div class="col">
+                  <div class="genre-card h-100 p-4 rounded-4">
+                    <div class="genre-images-grid row g-1">
+                      <div class="col-6"><img src="image/Our Genres1.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres2.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres3.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres4.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                    </div>
+                    <div class="genre-footer d-flex justify-content-between align-items-center mt-3">
+                      <span class="genre-name">Action</span>
+                      <span class="genre-arrow">→</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="genre-card h-100 p-4 rounded-4">
+                    <div class="genre-images-grid row g-1">
+                      <div class="col-6"><img src="image/Our Genres5.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres6.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres7.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres8.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                    </div>
+                    <div class="genre-footer d-flex justify-content-between align-items-center mt-3">
+                      <span class="genre-name">Adventure</span>
+                      <span class="genre-arrow">→</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="genre-card h-100 p-4 rounded-4">
+                    <div class="genre-images-grid row g-1">
+                      <div class="col-6"><img src="image/Our Genres9.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres10.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres1.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres2.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                    </div>
+                    <div class="genre-footer d-flex justify-content-between align-items-center mt-3">
+                      <span class="genre-name">Comedy</span>
+                      <span class="genre-arrow">→</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="genre-card h-100 p-4 rounded-4">
+                    <div class="genre-images-grid row g-1">
+                      <div class="col-6"><img src="image/Our Genres3.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres4.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres5.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres6.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                    </div>
+                    <div class="genre-footer d-flex justify-content-between align-items-center mt-3">
+                      <span class="genre-name">Drama</span>
+                      <span class="genre-arrow">→</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="genre-card h-100 p-4 rounded-4">
+                    <div class="genre-images-grid row g-1">
+                      <div class="col-6"><img src="image/Our Genres7.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres8.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres9.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres10.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                    </div>
+                    <div class="genre-footer d-flex justify-content-between align-items-center mt-3">
+                      <span class="genre-name">Horror</span>
+                      <span class="genre-arrow">→</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            <!-- Trending Now -->
+            <div class="section-block mb-5">
+              <div class="section-header d-flex justify-content-between align-items-end mb-4">
+                <div class="title-wrapper">
+                  <span class="badge-movies">Movies</span>
+                  <h2 class="section-title">Trending Now</h2>
+                </div>
+                <div class="section-navigation p-1 d-flex align-items-center gap-2 rounded-3">
+                  <button class="nav-arrow rounded-2">←</button>
+                  <div class="nav-indicators d-flex gap-1">
+                    <span class="indicator-line rounded-1 active"></span>
+                    <span class="indicator-line rounded-1"></span>
+                  </div>
+                  <button class="nav-arrow rounded-2">→</button>
+                </div>
+              </div>
+              <div class="movies-grid row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3">
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/trending1.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 1h 30min</span>
+                      <span class="meta-item d-flex align-items-center gap-1">👁 2K</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/trending2.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 1h 57min</span>
+                      <span class="meta-item d-flex align-items-center gap-1">👁 1.5K</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/trending3.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 2h 10min</span>
+                      <span class="meta-item d-flex align-items-center gap-1">👁 1.8K</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/trending4.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 2h 20min</span>
+                      <span class="meta-item d-flex align-items-center gap-1">👁 3K</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/trending5.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 1h 42min</span>
+                      <span class="meta-item d-flex align-items-center gap-1">👁 5K</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- New Releases -->
+            <div class="section-block mb-5">
+              <div class="section-header d-flex justify-content-between align-items-end mb-4">
+                <h2 class="section-title mb-0">New Releases</h2>
+                <div class="section-navigation p-1 d-flex align-items-center gap-2 rounded-3">
+                  <button class="nav-arrow rounded-2">←</button>
+                  <div class="nav-indicators d-flex gap-1">
+                    <span class="indicator-line rounded-1 active"></span>
+                    <span class="indicator-line rounded-1"></span>
+                  </div>
+                  <button class="nav-arrow rounded-2">→</button>
+                </div>
+              </div>
+              <div class="movies-grid row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3">
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/NewRel1.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="release-date-badge text-center py-2 rounded-pill">Released at 14 April 2023</div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/NewRel2.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="release-date-badge text-center py-2 rounded-pill">Released at 22 April 2023</div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/NewRel3.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="release-date-badge text-center py-2 rounded-pill">Released at 13 April 2023</div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/NewRel4.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="release-date-badge text-center py-2 rounded-pill">Released at 19 April 2023</div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/NewRel5.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="release-date-badge text-center py-2 rounded-pill">Released at 11 April 2023</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Must - Watch Movies -->
+            <div class="section-block mb-5">
+              <div class="section-header d-flex justify-content-between align-items-end mb-4">
+                <h2 class="section-title mb-0">Must - Watch Movies</h2>
+                <div class="section-navigation p-1 d-flex align-items-center gap-2 rounded-3">
+                  <button class="nav-arrow rounded-2">←</button>
+                  <div class="nav-indicators d-flex gap-1">
+                    <span class="indicator-line rounded-1 active"></span>
+                    <span class="indicator-line rounded-1"></span>
+                  </div>
+                  <button class="nav-arrow rounded-2">→</button>
+                </div>
+              </div>
+              <div class="must-watch-grid row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/Must1.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 1h 57min</span>
+                      <div class="meta-rating d-flex align-items-center gap-1">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">20K</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/Must2.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 1h 30min</span>
+                      <div class="meta-rating d-flex align-items-center gap-1">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">20K</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/Must3.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 1h 42min</span>
+                      <div class="meta-rating d-flex align-items-center gap-1">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">20K</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/Must4.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 2h 10min</span>
+                      <div class="meta-rating d-flex align-items-center gap-1">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">20K</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+          
+          <!-- Shows Tab Content -->
+          <div class="tab-pane fade" id="shows-content" role="tabpanel">
+            
+            <!-- Our Genres (Shows) -->
+            <div class="section-block mb-5">
+              <div class="section-header d-flex justify-content-between align-items-end mb-4">
+                <div class="title-wrapper">
+                  <span class="badge-shows">Shows</span>
+                  <h2 class="section-title">Our Genres</h2>
+                </div>
+                <button class="btn btn-outline-light" data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas">
+                  <i class="bi bi-funnel me-2"></i>Filters
+                </button>
+              </div>
+              
+              <div class="genres-grid row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3">
+                <div class="col">
+                  <div class="genre-card h-100 p-4 rounded-4">
+                    <div class="genre-images-grid row g-1">
+                      <div class="col-6"><img src="image/Our Genres1.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres2.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres3.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres4.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                    </div>
+                    <div class="genre-footer d-flex justify-content-between align-items-center mt-3">
+                      <span class="genre-name">Action</span>
+                      <span class="genre-arrow">→</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="genre-card h-100 p-4 rounded-4">
+                    <div class="genre-images-grid row g-1">
+                      <div class="col-6"><img src="image/Our Genres5.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres6.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres7.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres8.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                    </div>
+                    <div class="genre-footer d-flex justify-content-between align-items-center mt-3">
+                      <span class="genre-name">Adventure</span>
+                      <span class="genre-arrow">→</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="genre-card h-100 p-4 rounded-4">
+                    <div class="genre-images-grid row g-1">
+                      <div class="col-6"><img src="image/Our Genres9.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres10.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres1.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres2.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                    </div>
+                    <div class="genre-footer d-flex justify-content-between align-items-center mt-3">
+                      <span class="genre-name">Comedy</span>
+                      <span class="genre-arrow">→</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="genre-card h-100 p-4 rounded-4">
+                    <div class="genre-images-grid row g-1">
+                      <div class="col-6"><img src="image/Our Genres3.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres4.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres5.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres6.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                    </div>
+                    <div class="genre-footer d-flex justify-content-between align-items-center mt-3">
+                      <span class="genre-name">Drama</span>
+                      <span class="genre-arrow">→</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="genre-card h-100 p-4 rounded-4">
+                    <div class="genre-images-grid row g-1">
+                      <div class="col-6"><img src="image/Our Genres7.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres8.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres9.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                      <div class="col-6"><img src="image/Our Genres10.png" class="genre-img-thumb rounded-2 w-100" alt=""></div>
+                    </div>
+                    <div class="genre-footer d-flex justify-content-between align-items-center mt-3">
+                      <span class="genre-name">Horror</span>
+                      <span class="genre-arrow">→</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Trending Shows Now -->
+            <div class="section-block mb-5">
+              <div class="section-header d-flex justify-content-between align-items-end mb-4">
+                <h2 class="section-title mb-0">Trending Shows Now</h2>
+                <div class="section-navigation p-1 d-flex align-items-center gap-2 rounded-3">
+                  <button class="nav-arrow rounded-2">←</button>
+                  <div class="nav-indicators d-flex gap-1">
+                    <span class="indicator-line rounded-1 active"></span>
+                    <span class="indicator-line rounded-1"></span>
+                  </div>
+                  <button class="nav-arrow rounded-2">→</button>
+                </div>
+              </div>
+              <div class="shows-grid row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/trending5.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 8h 20min</span>
+                      <span class="meta-item d-flex align-items-center gap-1">📁 4 Season</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/trending6.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 12h 23min</span>
+                      <span class="meta-item d-flex align-items-center gap-1">📁 5 Season</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/trending7.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 14h 30min</span>
+                      <span class="meta-item d-flex align-items-center gap-1">📁 3 Season</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/trending8.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 7h 40min</span>
+                      <span class="meta-item d-flex align-items-center gap-1">📁 2 Season</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- New Released Shows -->
+            <div class="section-block mb-5">
+              <div class="section-header d-flex justify-content-between align-items-end mb-4">
+                <h2 class="section-title mb-0">New Released Shows</h2>
+                <div class="section-navigation p-1 d-flex align-items-center gap-2 rounded-3">
+                  <button class="nav-arrow rounded-2">←</button>
+                  <div class="nav-indicators d-flex gap-1">
+                    <span class="indicator-line rounded-1 active"></span>
+                    <span class="indicator-line rounded-1"></span>
+                  </div>
+                  <button class="nav-arrow rounded-2">→</button>
+                </div>
+              </div>
+              <div class="shows-grid row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/NewRel6.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 12h 23min</span>
+                      <span class="meta-item d-flex align-items-center gap-1">📁 5 Season</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/NewRel7.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 7h 40min</span>
+                      <span class="meta-item d-flex align-items-center gap-1">📁 2 Season</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/NewRel8.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 8h 20min</span>
+                      <span class="meta-item d-flex align-items-center gap-1">📁 4 Season</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/NewRel9.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 10h 30min</span>
+                      <span class="meta-item d-flex align-items-center gap-1">📁 3 Season</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Must - Watch Shows -->
+            <div class="section-block mb-5">
+              <div class="section-header d-flex justify-content-between align-items-end mb-4">
+                <h2 class="section-title mb-0">Must - Watch Shows</h2>
+                <div class="section-navigation p-1 d-flex align-items-center gap-2 rounded-3">
+                  <button class="nav-arrow rounded-2">←</button>
+                  <div class="nav-indicators d-flex gap-1">
+                    <span class="indicator-line rounded-1 active"></span>
+                    <span class="indicator-line rounded-1"></span>
+                  </div>
+                  <button class="nav-arrow rounded-2">→</button>
+                </div>
+              </div>
+              <div class="must-watch-grid row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/Must5.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 7h 40min</span>
+                      <div class="meta-rating d-flex align-items-center gap-1">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">15K</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/Must6.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 12h 23min</span>
+                      <div class="meta-rating d-flex align-items-center gap-1">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">28K</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/Must7.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 10h 30min</span>
+                      <div class="meta-rating d-flex align-items-center gap-1">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">2K</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="movie-card h-100 p-3 rounded-4">
+                    <div class="movie-poster-wrapper rounded-3 overflow-hidden">
+                      <img src="image/Must8.png" class="movie-poster w-100 h-100 object-fit-cover" alt="">
+                    </div>
+                    <div class="movie-meta p-2 rounded-pill d-flex justify-content-between align-items-center">
+                      <span class="meta-item d-flex align-items-center gap-1">⏱ 8h 20min</span>
+                      <div class="meta-rating d-flex align-items-center gap-1">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">32K</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============================================
+       ВИДЖЕТ 6: OFFCANVAS (Боковая панель фильтров)
+       ============================================ -->
+  <div class="offcanvas offcanvas-end offcanvas-dark" tabindex="-1" id="filterOffcanvas">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Filters</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="mb-4">
+        <h6 class="mb-3">Genres</h6>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="actionFilter">
+          <label class="form-check-label" for="actionFilter">Action</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="comedyFilter">
+          <label class="form-check-label" for="comedyFilter">Comedy</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="dramaFilter">
+          <label class="form-check-label" for="dramaFilter">Drama</label>
+        </div>
+      </div>
+      
+      <div class="mb-4">
+        <h6 class="mb-3">Min Rating</h6>
+        <!-- ВИДЖЕТ 7: PROGRESS (Индикатор рейтинга) -->
+        <label class="form-label">Rating: <span class="text-warning">7.5</span></label>
+        <input type="range" class="form-range" min="0" max="10" step="0.5" id="ratingRange">
+        <div class="progress mt-2" style="height: 6px;">
+          <div class="progress-bar bg-warning" role="progressbar" style="width: 75%"></div>
+        </div>
+      </div>
+      
+      <button class="btn btn-danger w-100" onclick="applyFilters()">Apply Filters</button>
+    </div>
+  </div>
+
+  <!-- ============================================
+       ВИДЖЕТ 8: MODAL (Поиск)
+       ============================================ -->
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-dark">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Search Movies & Shows</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="input-group">
+            <input type="text" class="form-control form-control-dark" placeholder="Type to search...">
+            <button class="btn btn-danger" type="button">
+              <img src="image/search.png" width="20" height="20" alt="Search">
+            </button>
+          </div>
+          <div class="mt-3">
+            <small class="text-muted">Popular: Avengers, Drama, Comedy</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Support Section -->
+  <section class="support-section py-5" id="support">
+    <div class="container">
+      <div class="row gy-5">
+        <div class="col-lg-6">
+          <h2 class="support-title mb-4">Welcome to our support page!</h2>
+          
+          <!-- ВИДЖЕТ 9: ACCORDION (FAQ) -->
+          <div class="accordion accordion-flush" id="faqAccordion">
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-transparent text-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                  How to subscribe?
+                </button>
+              </h2>
+              <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Click on Subscriptions in the menu and choose your plan.
+                </div>
+              </div>
+            </div>
+            
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-transparent text-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                  Can I cancel anytime?
+                </button>
+              </h2>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Yes, you can cancel your subscription at any time.
+                </div>
+              </div>
+            </div>
+            
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-transparent text-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                  What devices are supported?
+                </button>
+              </h2>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  We support all major devices: TV, mobile, tablet, and desktop.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <div class="col-lg-6">
+          <form class="support-form p-4 rounded-3" onsubmit="handleSubmit(event)">
+            <div class="mb-3">
+              <input type="text" class="form-control form-control-dark" placeholder="First Name">
+            </div>
+            <div class="mb-3">
+              <input type="email" class="form-control form-control-dark" placeholder="Email">
+            </div>
+            <div class="mb-3">
+              <textarea class="form-control form-control-dark" rows="4" placeholder="Message"></textarea>
+            </div>
+            <button type="submit" class="btn btn-danger w-100">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ВИДЖЕТ 10: TOAST (Уведомления)
+       ============================================ -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header bg-dark text-white">
+        <i class="bi bi-bell-fill me-2 text-danger"></i>
+        <strong class="me-auto">StreamVibe</strong>
+        <small>Just now</small>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+      </div>
+      <div class="toast-body bg-dark text-white">
+        Message sent successfully! We'll get back to you soon.
+      </div>
+    </div>
+  </div>
+
+  <!-- Trial Banner -->
+  <section class="trial-banner-section py-5" id="trial">
+    <div class="container">
+      <div class="trial-banner position-relative rounded-3 p-5">
+        <div class="trial-overlay"></div>
+        <div class="trial-content position-relative z-2 row align-items-center">
+          <div class="col-lg-8">
+            <h2 class="trial-title mb-3">Start your free trial today!</h2>
+            <p class="trial-description mb-0">This is a clear and concise call to action.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <button class="btn-trial px-4 py-3 rounded-2" onclick="showSubscribeToast()">Start a Free Trial</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer py-5 mt-5">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="footer-heading mb-3">Home</h3>
+          <ul class="footer-list list-unstyled">
+            <li><a href="#" class="footer-link">Categories</a></li>
+            <li><a href="#" class="footer-link">Devices</a></li>
+            <li><a href="#" class="footer-link">Pricing</a></li>
+            <li><a href="#" class="footer-link">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="footer-heading mb-3">Movies</h3>
+          <ul class="footer-list list-unstyled">
+            <li><a href="#" class="footer-link">Genres</a></li>
+            <li><a href="#" class="footer-link">Trending</a></li>
+            <li><a href="#" class="footer-link">New Release</a></li>
+            <li><a href="#" class="footer-link">Popular</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="footer-heading mb-3">Shows</h3>
+          <ul class="footer-list list-unstyled">
+            <li><a href="#" class="footer-link">Genres</a></li>
+            <li><a href="#" class="footer-link">Trending</a></li>
+            <li><a href="#" class="footer-link">New Release</a></li>
+            <li><a href="#" class="footer-link">Popular</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="footer-heading mb-3">Support</h3>
+          <ul class="footer-list list-unstyled">
+            <li><a href="#" class="footer-link">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="footer-heading mb-3">Subscription</h3>
+          <ul class="footer-list list-unstyled">
+            <li><a href="#" class="footer-link">Plans</a></li>
+            <li><a href="#" class="footer-link">Features</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+  <h3 class="footer-heading mb-3">Connect With Us</h3>
+  <div class="social-links d-flex gap-2 flex-wrap">
+    <a href="#" class="social-btn rounded-2 d-flex align-items-center justify-content-center" aria-label="Facebook">
+      <i class="bi bi-facebook"></i>
+    </a>
+    <a href="#" class="social-btn rounded-2 d-flex align-items-center justify-content-center" aria-label="Twitter">
+      <i class="bi bi-twitter-x"></i>
+    </a>
+    <a href="#" class="social-btn rounded-2 d-flex align-items-center justify-content-center" aria-label="LinkedIn">
+      <i class="bi bi-linkedin"></i>
+    </a>
+  </div>
+</div>
+        </div>
+        <div class="col-12 mt-4">
+          <div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap gap-3 pt-4 border-top border-dark">
+            <span class="copyright">©2023 streamvib, All Rights Reserved</span>
+            <div class="legal-links d-flex gap-4 flex-wrap">
+              <a href="#" class="legal-link">Terms of Use</a>
+              <a href="#" class="legal-link">Privacy Policy</a>
+              <a href="#" class="legal-link">Cookie Policy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JS for Widgets -->
+  <script>
+    // Инициализация Tooltip
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl)
+    })
+    
+    // Функция показа Toast
+    function showToast() {
+      var toastEl = document.getElementById('liveToast');
+      var toast = new bootstrap.Toast(toastEl);
+      toast.show();
+    }
+    
+    function showSubscribeToast() {
+      var toastEl = document.getElementById('liveToast');
+      var toastBody = toastEl.querySelector('.toast-body');
+      toastBody.textContent = 'Welcome to StreamVibe! Your trial has started.';
+      var toast = new bootstrap.Toast(toastEl);
+      toast.show();
+    }
+    
+    function applyFilters() {
+      showToast();
+      bootstrap.Offcanvas.getInstance(document.getElementById('filterOffcanvas')).hide();
+    }
+    
+    function handleSubmit(event) {
+      event.preventDefault();
+      showToast();
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
